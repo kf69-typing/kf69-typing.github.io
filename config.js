@@ -1,4 +1,4 @@
-// generated 2026-12-18T05:37:41.077Z by admin.html — contains only wrapped (encrypted) App password
+// generated 2026-12-18T05:47:33.014Z by admin.html — contains only wrapped (encrypted) App password
 window.KF69_CONFIG = {
  "oc": "https://oc2.dida.psu.ac.th",
  "ocUser": "kf69typing",
@@ -15,9 +15,9 @@ window.KF69_CONFIG = {
  },
  "users": {
   "T01": {
-   "salt": "CN8XmCnAZ3Ue6SrvliifRA==",
-   "iv": "Pi4W++8lSHIYRxaM",
-   "ct": "lAfIu3ZoXD2hoshQLE1n6loDrbQv+Vi/AyifMD9EuyXyfeZYGlhK",
+   "salt": "r7MS0jgQFr15Ns411A/nCA==",
+   "iv": "9AauiTwcGxArrr4k",
+   "ct": "EuBxHbxp032srYOczTcsNvk+Ng0zbJU+BnjBmenYAuDcc/+B3VX7",
    "books": [
     "P078",
     "P123",
@@ -44,9 +44,9 @@ window.KF69_CONFIG = {
    ]
   },
   "T02": {
-   "salt": "rDyJ+1uFiNMt+KedVS4oDw==",
-   "iv": "V/P8se/aI+KcOzRn",
-   "ct": "BkPFBztzwHmZkrx/tynXwUHPho7mox0/40rtLJRslNqh6s7CTauI",
+   "salt": "tKDX8lZjYML8UZsrTyOk9A==",
+   "iv": "ScsJMcEDN0o11Jlm",
+   "ct": "NbDuwbe40+KB4wW4vAB00oc+QNLe+i9bHz9lEUYNMVmKbh0iuqqq",
    "books": [
     "P073",
     "P123",
@@ -73,9 +73,9 @@ window.KF69_CONFIG = {
    ]
   },
   "T03": {
-   "salt": "D6vmq5LstaWnMOlugz+cUQ==",
-   "iv": "Ns5IdNmT0WnQuglR",
-   "ct": "BBtV208GUI6A+0DuQKoEXR1L7fsQ8bmFKsJaFVuzljFO+zoxrEAv",
+   "salt": "yI5XVJAzggKFxGc5k8VQhg==",
+   "iv": "iO5gshN7Q3ZUvdQB",
+   "ct": "tulugdaDk0In8j0DgLtTXyYsKXexCiWEf8DIU+N9yxlptoTfy1Me",
    "books": [
     "P169",
     "P123",
@@ -102,9 +102,9 @@ window.KF69_CONFIG = {
    ]
   },
   "T04": {
-   "salt": "iVKFuDEzDj/VDpwbfXzAPA==",
-   "iv": "4t4mNNzeu7pdpfll",
-   "ct": "JqTLoyMWrIaRJDWKkdyrwN88ZBFpaanQz9vwQjm43meV9M0iQp9O",
+   "salt": "opwtIr6fAbQjjin8ULu9TA==",
+   "iv": "ofuh5Z45C4Xhow18",
+   "ct": "KvQ0vix2vyBuG+z/ShtdsWP5AtZqOoyPrwrjPAdWsrfDpL3Uys1V",
    "books": [
     "P049",
     "P123",
@@ -131,9 +131,9 @@ window.KF69_CONFIG = {
    ]
   },
   "T05": {
-   "salt": "rAQWUL/a+a+CjcxcC5QhTQ==",
-   "iv": "XxlV32GpEbOCQQkl",
-   "ct": "d5nx2h4K1twdHCSAjl6ySMstHN0es+WzvRH4WwLMzX3YWm5ypdo6",
+   "salt": "1WjVrWflaXxGlV0kqgKH6w==",
+   "iv": "H12WMg1MconKTt3V",
+   "ct": "AfVNCScCRdPzWPkY/HcLoBd7xN+ELzMU9hmV4Ez9QMn1xxmhhXps",
    "books": [
     "P197",
     "P123",
@@ -160,9 +160,9 @@ window.KF69_CONFIG = {
    ]
   },
   "T06": {
-   "salt": "Lno7T2m51l8OObQ3ZPbyTQ==",
-   "iv": "qWe9D4CbBGJ5CwDG",
-   "ct": "QF7A4ED3pS18nMinZ2xz/peXVwW061ADxvc3Gcnu5sNee1B0lDcc",
+   "salt": "XXjUkcNCQHm+BnygotUXkg==",
+   "iv": "3SyK5ApxSlFC2OEg",
+   "ct": "SVIXTLM5b8i+FFFeCEWXCQb1SqOe8tks3u0raVfXvvPkaYVQbfrN",
    "books": [
     "P035",
     "P123",
@@ -189,9 +189,9 @@ window.KF69_CONFIG = {
    ]
   },
   "T07": {
-   "salt": "z33t6uLNxBF4jfYssBrCGA==",
-   "iv": "x9CjSD1mox4oPU9Q",
-   "ct": "3rHDKVrmx/qo1VKgUmDOCmclAR31Ps4taAftvyQ0+889j1IBDYDH",
+   "salt": "2ReYRj9ViHOqkYCfymhFxA==",
+   "iv": "zYEIqRvJG7zvQ0qX",
+   "ct": "GRvogu+N2tuLdrXiOs5VygoopZh1/Kg//easnNeAIL987xxFcttH",
    "books": [
     "P039",
     "P123",
@@ -218,9 +218,9 @@ window.KF69_CONFIG = {
    ]
   },
   "T08": {
-   "salt": "dTjRXksYB5G2sZXACC0Tww==",
-   "iv": "EcqGwcCw/5u04reU",
-   "ct": "ASPqVn7ht23pgf0EdveQeTfYq6E92JdoGHeR7xJA2Ph25C0+2QXC",
+   "salt": "Tr+vi4ayt+T6proZk9auoA==",
+   "iv": "q8ysuaJBc81DOt0h",
+   "ct": "vw/pvplYQWCpvxJpS7igIS62wNIx9TnmvuqqEQpAB93SP7tsJ7xq",
    "books": [
     "P066",
     "P123",
@@ -247,9 +247,9 @@ window.KF69_CONFIG = {
    ]
   },
   "T09": {
-   "salt": "rWE35+AM6xh8QSOrOa4Onw==",
-   "iv": "+EU3IpNt6YuiEhpB",
-   "ct": "2Xr2tbtowTYVPSFA6k1r9isMLx26kHISVstWJMxP+RGWQECkM+NE",
+   "salt": "h1YtG4l78RikcgF//vb+CA==",
+   "iv": "Zh6cGdp1xrQ7dBLH",
+   "ct": "8OhrcoLlpoFlX0BW6XVPg5XKXCDxhxFcZTnZJEpowPjNJAf1hupo",
    "books": [
     "P102",
     "P123",
@@ -276,9 +276,9 @@ window.KF69_CONFIG = {
    ]
   },
   "T10": {
-   "salt": "WKPB07Fe4ozxDhr++41neg==",
-   "iv": "utIYDzOYW0El0RWO",
-   "ct": "ZOyis8wuztQvSbYiZY/Sp3DtYrxH6dsC/PLloJQd0J0aIrSfhDkm",
+   "salt": "B9kzGIfuwOCr+oBrTbFwvQ==",
+   "iv": "zz87v88QAA9h1hdT",
+   "ct": "0g8ed0tbpnEHMYtLq1HJ31nbDQziOQD+V7QvoW60ye8WCYgch3Og",
    "books": [
     "P068",
     "P123",
