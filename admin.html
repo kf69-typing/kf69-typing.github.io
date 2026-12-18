@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://oc2.dida.psu.ac.th; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>KF69 · admin (ผู้ดูแลเท่านั้น)</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<h1>KF69 · หน้า admin (ผู้ดูแลเท่านั้น)</h1>
+<p class="warn">หน้านี้ไม่ส่งรหัสไปที่ไหน นอกจาก oc2 ตอนกดปุ่มทดสอบ · ปิดแท็บเมื่อเสร็จ · ไฟล์รหัสที่ได้ห้ามขึ้น GitHub</p>
+
+<h2>1. บัญชีงาน oc2</h2>
+<label>username oc2 <input id="ocUser" value="kf69typing"></label>
+<label>App password <input id="appPw" type="password" autocomplete="off"></label>
+<button id="test">ทดสอบการต่อ oc2 (CORS + รหัส)</button>
+<button id="mk">สร้างโฟลเดอร์ KF69 / answers / answers_backup / img</button>
+<pre id="testOut"></pre>
+
+<h2>2. คนพิมพ์และเล่ม</h2>
+<label>เล่มซ้อม (ทุกคนพิมพ์) <input id="practice" value="P123,P053"></label>
+<label>ตารางแจกเล่ม (วางเนื้อไฟล์ 41_…csv · คอลัมน์ typist,seq,pid)</label>
+<textarea id="csv" rows="8"></textarea>
+<label>PBKDF2 รอบ <input id="iter" value="600000"></label>
+<button id="gen">สร้าง config.js + ไฟล์รหัส</button>
+<pre id="genOut"></pre>
+<script src="kfcrypto.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

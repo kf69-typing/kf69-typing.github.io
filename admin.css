@@ -1,0 +1,7 @@
+body{font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#1f2933}
+label{display:block;margin:8px 0}
+input{font:inherit;padding:6px;width:320px}
+textarea{width:100%;font-family:monospace}
+button{font:inherit;padding:8px 14px;margin:6px 6px 6px 0;cursor:pointer}
+pre{background:#f3f4f6;padding:10px;white-space:pre-wrap;min-height:1.5em}
+.warn{background:#fff3cd;padding:8px;border-radius:6px}

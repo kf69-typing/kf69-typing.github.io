@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src https://oc2.dida.psu.ac.th; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>KF69 · พิมพ์คำตอบลายมือ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stripe hidden" id="mockStripe">โหมดทดลอง (mock) — ภาพสมมติ · ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น · ไม่ต่อ oc2</div>
+
+<div id="login"><div class="box">
+  <div class="title">KF69 · พิมพ์คำตอบลายมือ</div>
+  <div class="note mb">ใช้ username + password ที่ได้รับเท่านั้น · ไม่ต้องมีบัญชี oc2</div>
+  <div class="lbl">Username</div><input id="u" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <div class="lbl">Password</div><input id="p" type="password" autocomplete="off">
+  <button class="btn primary wide" id="go">เข้าสู่ระบบ</button>
+  <div class="err" id="loginErr"></div>
+  <div class="note">• ระบบไม่จำรหัส · ไม่ได้ใช้ 15 นาทีจะล็อกเอง<br>• พิมพ์แล้วบันทึกอัตโนมัติ ปิดหน้าต่างแล้วกลับมาทำต่อได้</div>
+</div></div>
+
+<header>
+  <b>KF69</b><span>คนพิมพ์ <b id="who">-</b></span>
+  <div class="prog"><span id="pt"></span><div class="bar"><i id="pb"></i></div></div>
+  <span class="saved" id="sv"></span>
+  <button class="btn" id="guideBtn">📖 คู่มือสัญลักษณ์</button>
+  <button class="btn" id="logout">🔒 ออก</button>
+</header>
+
+<div class="wrap">
+  <aside>
+    <div class="filters"><button class="btn on" data-f="all">ทั้งหมด</button><button class="btn" data-f="todo">ยังไม่ครบ</button><button class="btn" data-f="flag">🚩</button></div>
+    <div id="list"></div>
+  </aside>
+  <div class="viewer" id="viewer">
+    <div class="vtools"><span id="pg"></span>
+      <button class="btn" id="zo">−</button><button class="btn" id="zi">＋</button>
+      <button class="btn" id="pp">◁ หน้าก่อน</button><button class="btn" id="np">หน้าถัดไป ▷</button>
+      <span>กรอบส้ม = ตำแหน่งคำตอบ (ประมาณ)</span></div>
+    <div class="page" id="page"><img id="img" alt="ภาพหน้ากระดาษคำตอบ"><div class="hl" id="hl"></div><div class="imgmsg" id="imgmsg"></div></div>
+  </div>
+  <div class="panel">
+    <div class="q" id="q"></div>
+    <div id="chWrap"><div class="lbl" id="chLbl"></div><div class="choices" id="ch"></div></div>
+    <div><div class="lbl">พิมพ์ตามที่เขียน (ทุกตัวอักษร · สะกดผิดก็พิมพ์ตามนั้น)</div>
+      <textarea id="tx" placeholder="พิมพ์ตรงนี้…" spellcheck="false" autocomplete="off"></textarea>
+      <div class="hint">อ่านไม่ออกบางคำ → พิมพ์ [?] แทนคำนั้น · ขีดฆ่า → ไม่ต้องพิมพ์ · ดูคู่มือสัญลักษณ์</div></div>
+    <div><div class="lbl">มั่นใจว่าพิมพ์ถูกกี่ % <span class="need" id="need">⬅ ยังไม่ได้เลือก</span></div>
+      <div class="conf" id="conf"></div>
+      <div class="hint">ปุ่มลัด: Alt+1 … Alt+9 = 10–90% · Alt+0 = 100%</div></div>
+    <div class="flags"><div class="lbl">ติดธง (ถ้ามี)</div>
+      <label><input type="checkbox" data-k="edge"> ข้อความเลยขอบกระดาษ / ถูกตัด</label>
+      <label><input type="checkbox" data-k="blank"> นักศึกษาไม่ได้ตอบ (ช่องว่าง)</label>
+      <label><input type="checkbox" data-k="unread"> อ่านไม่ได้ทั้งช่อง</label>
+      <label><input type="checkbox" data-k="other"> อื่น ๆ <input type="text" id="otherTx" placeholder="ระบุ"></label></div>
+    <div class="nav"><button class="btn" id="prev">◀ ก่อนหน้า</button><button class="btn primary" id="next">ถัดไป ▶</button></div>
+    <div class="hint center">Ctrl+← / Ctrl+→ เปลี่ยนช่อง · ข้ามได้ ช่องที่ไม่ครบจะขึ้น ⬜ ในรายการซ้าย</div>
+  </div>
+</div>
+
+<div id="guide" class="hidden"><div class="box">
+  <div class="title">คู่มือสัญลักษณ์</div>
+  <ul>
+    <li>พิมพ์ทุกตัวอักษรตามที่เห็น รวมคำที่สะกดผิด ตัวเลข และเครื่องหมาย</li>
+    <li>อ่านไม่ออกบางคำ → พิมพ์ <code>[?]</code> แทนคำนั้น</li>
+    <li>คำที่ขีดฆ่า → ไม่ต้องพิมพ์</li>
+    <li>ขึ้นบรรทัดใหม่ตามกระดาษได้ (ระบบไม่นับช่องว่าง/การขึ้นบรรทัดตอนเทียบ)</li>
+    <li>ข้อความเลยขอบ/ถูกตัด → พิมพ์ส่วนที่เห็น แล้วติ๊กธง "เลยขอบ"</li>
+    <li>นักศึกษาไม่ได้ตอบ → ติ๊ก "ไม่ได้ตอบ" ไม่ต้องพิมพ์</li>
+    <li>ทุกช่องต้องเลือกความมั่นใจ 0–100%</li>
+  </ul>
+  <button class="btn primary" id="guideClose">ปิด</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script src="config.js"></script>
+<script src="books.js"></script>
+<script src="kfcrypto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

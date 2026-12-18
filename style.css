@@ -1,0 +1,58 @@
+:root{--bg:#f6f7f9;--card:#fff;--line:#dde1e6;--ink:#1f2933;--muted:#6b7680;--acc:#1f5fbf;--ok:#1e8e3e;--warn:#c47f00;--flag:#c62828}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px}
+.hidden{display:none!important}
+.stripe{background:#ffe08a;color:#5a4300;text-align:center;font-size:13px;padding:3px}
+header{display:flex;align-items:center;gap:16px;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+header b{font-size:18px}
+.prog{flex:1;display:flex;align-items:center;gap:10px}
+.bar{flex:1;max-width:320px;height:10px;background:#e8ebef;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok)}
+.saved{font-size:14px;color:var(--ok)}
+.saved.bad{color:var(--flag);font-weight:600}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+.btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.wide{width:100%;padding:10px}
+.wrap{display:grid;grid-template-columns:250px 1fr 420px;height:calc(100vh - 60px)}
+aside{background:var(--card);border-right:1px solid var(--line);overflow:auto}
+.filters{display:flex;gap:4px;padding:8px;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line)}
+.filters button{flex:1;font-size:13px;padding:4px}
+.filters button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.bk{padding:6px 10px;font-weight:600;background:#f0f2f5;font-size:14px;display:flex;justify-content:space-between}
+.cell{display:flex;justify-content:space-between;padding:5px 14px;cursor:pointer;font-size:14px;border-left:4px solid transparent}
+.cell:hover{background:#f3f6fb}
+.cell.cur{background:#e6eefb;border-left-color:var(--acc);font-weight:600}
+.viewer{overflow:auto;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.vtools{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.page{position:relative;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);min-height:200px}
+.page img{display:block;width:100%;height:auto}
+.hl{position:absolute;left:3%;right:3%;border:3px solid #ff7a00;background:rgba(255,166,0,.08);border-radius:4px;pointer-events:none}
+.imgmsg{position:absolute;top:40%;left:0;right:0;text-align:center;color:var(--muted)}
+.panel{background:var(--card);border-left:1px solid var(--line);padding:14px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.q{font-size:15px;color:var(--muted)}
+.q b{color:var(--ink);font-size:20px}
+textarea{width:100%;min-height:190px;font:inherit;font-size:17px;padding:10px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+.lbl{font-weight:600;font-size:15px;margin-bottom:4px}
+.conf{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}
+.conf button{padding:7px 0;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.conf button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.need{color:var(--warn);font-size:13px}
+.choices{display:flex;flex-wrap:wrap;gap:4px}
+.choices button{min-width:38px;padding:6px 8px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font:inherit}
+.choices button.on{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.flags label{display:block;font-size:14px;margin:3px 0}
+#otherTx{width:60%;font:inherit;font-size:13px}
+.nav{display:flex;gap:8px;margin-top:auto}
+.nav .btn{flex:1;padding:10px;font-size:16px}
+.hint{font-size:12px;color:var(--muted)}
+.center{text-align:center}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:.95}
+#login,#guide{position:fixed;inset:0;background:rgba(246,247,249,.97);display:flex;align-items:center;justify-content:center;z-index:5}
+#login .box,#guide .box{background:#fff;padding:28px;border-radius:12px;width:360px;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+#guide .box{width:520px}
+.title{font-size:20px;font-weight:700}
+.mb{margin-bottom:12px}
+#login input{width:100%;padding:10px;margin:6px 0 12px;font:inherit;border:1px solid var(--line);border-radius:8px}
+.note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.err{color:var(--flag);font-size:14px;margin-top:8px;white-space:pre-line}
