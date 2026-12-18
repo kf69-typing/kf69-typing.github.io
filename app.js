@@ -7,7 +7,10 @@
   const BOOKS = window.KF69_BOOKS || {};
   const MOCK = /[?&]mock=1\b/.test(location.search) || CFG0.mock === true;
   const UNITS = ['1', '2', '3.1', '3.2', '3.3', '3.4', '4.1', '4.2', '5.1', '5.2', '5.3', '6', '7.1', '7.2', '8.1', '8.2', '8.3', '9'];
-  const CHOICE = CFG0.choice || { '3.3': 'single', '4.1': 'multi' };
+  // Units with picture choice — from exam 12_ข้อสอบ_KF69_ฉบับจริง_20260930.md (checked 18 Dec 2026). [kind, number of pictures in that part]
+  // Built in on purpose: config.js 'choice' (old 2-item list) is ignored.
+  const CHOICE = { '3.2': 'multi', '3.3': 'single', '4.1': 'multi', '4.2': 'single', '5.2': 'single', '5.3': 'single', '6': 'single', '7.2': 'single', '8.1': 'single' };
+  const NPIC = { '3': 9, '4': 6, '5': 4, '6': 6, '7': 6, '8': 6 };
   const CHOICE_KEYS = ['ก', 'ข', 'ค', 'ง', 'จ', 'ฉ', 'ช', 'ซ', 'ฌ'];
   const IDLE_MS = 15 * 60 * 1000, ACTIVE_WINDOW_MS = 60 * 1000;
   const $ = id => document.getElementById(id);
@@ -77,7 +80,7 @@
 
   // ---------- login / lock ----------
   async function login() {
-    const u = $('u').value.trim().toUpperCase(), p = $('p').value;
+    const u = $('u').value.trim().toUpperCase(), p = $('p').value.trim();
     const err = $('loginErr'); err.textContent = '';
     if (!u || !p) { err.textContent = 'กรอก username และ password'; return; }
     $('go').disabled = true; $('go').textContent = 'กำลังเข้า…';
@@ -218,7 +221,7 @@
     if (kind) {
       $('chLbl').textContent = kind === 'single' ? 'ภาพที่นักศึกษาวง (1 ภาพ)' : 'ภาพที่นักศึกษาวง (เลือกได้หลายภาพ)';
       const ch = $('ch'); ch.textContent = '';
-      [...CHOICE_KEYS, 'none'].forEach(k => {
+      [...CHOICE_KEYS.slice(0, NPIC[c.u.split('.')[0]] || 9), 'none'].forEach(k => {
         const bt = document.createElement('button'); bt.dataset.k = k; bt.textContent = k === 'none' ? 'ไม่ได้วง' : k;
         if (r.ch.includes(k)) bt.className = 'on'; ch.append(bt);
       });

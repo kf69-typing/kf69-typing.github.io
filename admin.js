@@ -57,7 +57,7 @@
         pwLines.push(t + ',' + pw + ',' + books[t].length);
       }
       const cfg = { oc: OC, ocUser: $('ocUser').value.trim(), root: 'KF69', imgExt: 'jpg', pbkdf2: iter,
-        practice: $('practice').value.split(',').map(s => s.trim()).filter(Boolean), choice: { '3.3': 'single', '4.1': 'multi' }, users };
+        practice: $('practice').value.split(',').map(s => s.trim()).filter(Boolean), choice: '(built into app.js)', users };
       download('config.js', '// generated ' + new Date().toISOString() + ' by admin.html — contains only wrapped (encrypted) App password\nwindow.KF69_CONFIG = ' + JSON.stringify(cfg, null, 1) + ';\n', 'text/javascript');
       download('KF69_passwords_PII.csv', '\uFEFF' + pwLines.join('\n') + '\n', 'text/csv');
       out('genOut', '✅ ได้ ' + Object.keys(users).length + ' คน · ดาวน์โหลด config.js (ขึ้น GitHub ได้) + KF69_passwords_PII.csv (🔴 ห้ามขึ้น GitHub · เก็บใน work/ ของโปรเจกต์)');
