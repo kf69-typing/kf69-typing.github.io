@@ -252,10 +252,14 @@
   function drawBox() {
     if (!S) return;
     const c = S.cells[S.cur], loc = (BOOKS[c.pid] && BOOKS[c.pid].loc || {})[c.u];
-    $('page').style.width = (620 * S.zoom) + 'px';
+    const phone = window.matchMedia('(max-width:1000px)').matches;
+    const baseW = phone ? Math.max(280, $('viewer').clientWidth - 12) : 620;
+    $('page').style.width = (baseW * S.zoom) + 'px';
     const hl = $('hl');
-    if (loc && loc[0] === S.page) { hl.classList.remove('hidden'); hl.style.top = (loc[1] * 100) + '%'; hl.style.height = ((loc[2] - loc[1]) * 100) + '%'; }
-    else hl.classList.add('hidden');
+    if (loc && loc[0] === S.page) {
+      hl.classList.remove('hidden'); hl.style.top = (loc[1] * 100) + '%'; hl.style.height = ((loc[2] - loc[1]) * 100) + '%';
+      if (phone) requestAnimationFrame(() => { $('viewer').scrollTop = Math.max(0, hl.offsetTop - 30); });
+    } else hl.classList.add('hidden');
   }
 
   function edit(fn, quiet) { const r = rec(S.cells[S.cur]); fn(r); r.upd = Date.now(); markDirty(quiet); }
@@ -263,7 +267,8 @@
     if (i < 0 || i >= S.cells.length) return;
     const c = S.cells[S.cur], r = rec(c);
     if (!isDone(c) && (r.t || r.fl.blank || r.fl.unread) && r.c === null) toast('ช่องที่แล้วยังไม่ได้เลือกความมั่นใจ — ขึ้น ⬜ ไว้ในรายการ');
-    S.cur = i; show(); $('tx').focus();
+    S.cur = i; show();
+    if (!window.matchMedia('(max-width:1000px)').matches) $('tx').focus();
   }
   function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800); }
 
@@ -295,7 +300,9 @@
     }); show();
   });
   document.querySelectorAll('.flags input[type=checkbox]').forEach(x => x.addEventListener('change', () => { edit(r => { r.fl[x.dataset.k] = x.checked; }); renderList(); }));
-  $('list').addEventListener('click', e => { const d = e.target.closest('.cell'); if (d) go(+d.dataset.i); });
+  $('list').addEventListener('click', e => { const d = e.target.closest('.cell'); if (d) { document.body.classList.remove('listopen'); go(+d.dataset.i); } });
+  $('listBtn').addEventListener('click', () => document.body.classList.toggle('listopen'));
+  $('backdrop').addEventListener('click', () => document.body.classList.remove('listopen'));
   document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
     S.filter = b.dataset.f; document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b)); renderList();
   }));

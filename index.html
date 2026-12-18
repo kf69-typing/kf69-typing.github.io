@@ -22,11 +22,11 @@
 </div></div>
 
 <header>
-  <b>KF69</b><span>คนพิมพ์ <b id="who">-</b></span>
+  <button class="btn mobonly" id="listBtn">☰ ช่อง</button><b>KF69</b><span class="desk">คนพิมพ์ </span><b id="who">-</b>
   <div class="prog"><span id="pt"></span><div class="bar"><i id="pb"></i></div></div>
   <span class="saved" id="sv"></span>
-  <button class="btn" id="guideBtn">📖 คู่มือสัญลักษณ์</button>
-  <button class="btn" id="logout">🔒 ออก</button>
+  <button class="btn" id="guideBtn">📖<span class="desk"> คู่มือสัญลักษณ์</span></button>
+  <button class="btn" id="logout">🔒<span class="desk"> ออก</span></button>
 </header>
 
 <div class="wrap">
@@ -38,7 +38,7 @@
     <div class="vtools"><span id="pg"></span>
       <button class="btn" id="zo">−</button><button class="btn" id="zi">＋</button>
       <button class="btn" id="pp">◁ หน้าก่อน</button><button class="btn" id="np">หน้าถัดไป ▷</button>
-      <span>กรอบส้ม = ตำแหน่งคำตอบ (ประมาณ)</span></div>
+      <span class="desk">กรอบส้ม = ตำแหน่งคำตอบ (ประมาณ)</span></div>
     <div class="page" id="page"><img id="img" alt="ภาพหน้ากระดาษคำตอบ"><div class="hl" id="hl"></div><div class="imgmsg" id="imgmsg"></div></div>
   </div>
   <div class="panel">
@@ -49,14 +49,14 @@
       <div class="hint">อ่านไม่ออกบางคำ → พิมพ์ [?] แทนคำนั้น · ขีดฆ่า → ไม่ต้องพิมพ์ · ดูคู่มือสัญลักษณ์</div></div>
     <div><div class="lbl">มั่นใจว่าพิมพ์ถูกกี่ % <span class="need" id="need">⬅ ยังไม่ได้เลือก</span></div>
       <div class="conf" id="conf"></div>
-      <div class="hint">ปุ่มลัด: Alt+1 … Alt+9 = 10–90% · Alt+0 = 100%</div></div>
+      <div class="hint desk">ปุ่มลัด: Alt+1 … Alt+9 = 10–90% · Alt+0 = 100%</div></div>
     <div class="flags"><div class="lbl">ติดธง (ถ้ามี)</div>
       <label><input type="checkbox" data-k="edge"> ข้อความเลยขอบกระดาษ / ถูกตัด</label>
       <label><input type="checkbox" data-k="blank"> นักศึกษาไม่ได้ตอบ (ช่องว่าง)</label>
       <label><input type="checkbox" data-k="unread"> อ่านไม่ได้ทั้งช่อง</label>
       <label><input type="checkbox" data-k="other"> อื่น ๆ <input type="text" id="otherTx" placeholder="ระบุ"></label></div>
     <div class="nav"><button class="btn" id="prev">◀ ก่อนหน้า</button><button class="btn primary" id="next">ถัดไป ▶</button></div>
-    <div class="hint center">Ctrl+← / Ctrl+→ เปลี่ยนช่อง · ข้ามได้ ช่องที่ไม่ครบจะขึ้น ⬜ ในรายการซ้าย</div>
+    <div class="hint center desk">Ctrl+← / Ctrl+→ เปลี่ยนช่อง · ข้ามได้ ช่องที่ไม่ครบจะขึ้น ⬜ ในรายการซ้าย</div>
   </div>
 </div>
 
@@ -74,6 +74,7 @@
   <button class="btn primary" id="guideClose">ปิด</button>
 </div></div>
 
+<div class="backdrop" id="backdrop"></div>
 <div class="toast" id="toast"></div>
 <script src="config.js"></script>
 <script src="books.js"></script>
