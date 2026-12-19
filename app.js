@@ -3,6 +3,8 @@
 // No inline handlers (CSP). All page text built with textContent / DOM nodes.
 'use strict';
 (function () {
+  // Version history: v1.0 18 Dec (first live) · v1.1 18 Dec (mobile layout) · v1.2 19 Dec (save fix: weak ETag, local copy) · v1.3 19 Dec (multi-circle, 5.3 skip, symbol bar)
+  const APP_VERSION = 'v1.3 · 19 ธ.ค. 69';
   const CFG0 = window.KF69_CONFIG || {};
   const BOOKS = window.KF69_BOOKS || {};
   const MOCK = /[?&]mock=1\b/.test(location.search) || CFG0.mock === true;
@@ -246,10 +248,12 @@
     $('tx').value = r.t;
     const kind = CHOICE[c.u]; $('chWrap').classList.toggle('hidden', !kind);
     if (kind) {
-      $('chLbl').textContent = kind === 'single' ? 'ภาพที่นักศึกษาวง (1 ภาพ)' : 'ภาพที่นักศึกษาวง (เลือกได้หลายภาพ)';
+      $('chLbl').textContent = c.u === '4.1' ? 'ภาพที่นักศึกษาวง · โจทย์: วงได้หลายภาพ หรือไม่วงก็ได้'
+        : kind === 'multi' ? 'ภาพที่นักศึกษาวง · โจทย์: วงได้หลายภาพ'
+        : 'ภาพที่นักศึกษาวง · โจทย์: วง 1 ภาพ (ถ้าวงหลายภาพ ให้กดทุกภาพที่วง)';
       const ch = $('ch'); ch.textContent = '';
-      [...CHOICE_KEYS.slice(0, NPIC[c.u.split('.')[0]] || 9), 'none'].forEach(k => {
-        const bt = document.createElement('button'); bt.dataset.k = k; bt.textContent = k === 'none' ? 'ไม่ได้วง' : k;
+      [...CHOICE_KEYS.slice(0, NPIC[c.u.split('.')[0]] || 9), ...(c.u === '5.3' ? ['skip'] : []), 'none'].forEach(k => {
+        const bt = document.createElement('button'); bt.dataset.k = k; bt.textContent = k === 'none' ? 'ไม่ได้วง' : k === 'skip' ? 'ไม่ต้องทำต่อ' : k;
         if (r.ch.includes(k)) bt.className = 'on'; ch.append(bt);
       });
     }
@@ -316,13 +320,23 @@
   $('guideBtn').addEventListener('click', () => $('guide').classList.remove('hidden'));
   $('guideClose').addEventListener('click', () => $('guide').classList.add('hidden'));
   $('tx').addEventListener('input', e => { edit(r => { r.t = e.target.value; }); renderList(); });
+  // symbol bar: insert at cursor, keep focus in the textarea
+  $('sym').addEventListener('mousedown', e => { if (e.target.dataset && e.target.dataset.s) e.preventDefault(); });
+  $('sym').addEventListener('click', e => {
+    const s = e.target.dataset && e.target.dataset.s; if (!s || !S) return;
+    const tx = $('tx'), a = tx.selectionStart ?? tx.value.length, b = tx.selectionEnd ?? a;
+    tx.value = tx.value.slice(0, a) + s + tx.value.slice(b);
+    tx.selectionStart = tx.selectionEnd = a + s.length;
+    edit(r => { r.t = tx.value; }); renderList(); tx.focus();
+  });
   $('otherTx').addEventListener('input', e => edit(r => { r.other = e.target.value; }));
   $('conf').addEventListener('click', e => { const v = e.target.dataset && e.target.dataset.v; if (v === undefined) return; edit(r => { r.c = +v; }); show(); });
   $('ch').addEventListener('click', e => {
     const k = e.target.dataset && e.target.dataset.k; if (!k) return;
-    const kind = CHOICE[S.cells[S.cur].u];
+    // Record exactly what the student circled: every item allows several marks (paper answers sometimes circle more than asked).
+    // 'none' (nothing circled) excludes all others.
     edit(r => {
-      if (kind === 'single' || k === 'none' || r.ch.includes('none')) r.ch = r.ch.includes(k) ? [] : [k];
+      if (k === 'none' || r.ch.includes('none')) r.ch = r.ch.includes(k) ? [] : [k];
       else r.ch = r.ch.includes(k) ? r.ch.filter(x => x !== k) : [...r.ch, k];
     }); show();
   });
@@ -347,6 +361,7 @@
   });
   window.addEventListener('beforeunload', e => { if (S && S.dirty) { saveNow(); e.preventDefault(); e.returnValue = ''; } });
 
+  document.querySelectorAll('.ver').forEach(e => { e.textContent = APP_VERSION; });
   if (MOCK) { $('mockStripe').classList.remove('hidden'); $('u').value = 'T00'; $('p').value = 'demo1234'; }
   window.__kf69 = { get S() { return S; } }; // for tests
 })();

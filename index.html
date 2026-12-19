@@ -13,6 +13,7 @@
 
 <div id="login"><div class="box">
   <div class="title">KF69 · พิมพ์คำตอบลายมือ</div>
+  <div class="note">เวอร์ชัน <span class="ver"></span></div>
   <div class="note mb">ใช้ username + password ที่ได้รับเท่านั้น · ไม่ต้องมีบัญชี oc2</div>
   <div class="lbl">Username</div><input id="u" autocomplete="off" autocapitalize="characters" spellcheck="false">
   <div class="lbl">Password</div><input id="p" type="password" autocomplete="off">
@@ -24,6 +25,7 @@
 <header>
   <button class="btn mobonly" id="listBtn">☰ ช่อง</button><b>KF69</b><span class="desk">คนพิมพ์ </span><b id="who">-</b>
   <div class="prog"><span id="pt"></span><div class="bar"><i id="pb"></i></div></div>
+  <span class="ver verh"></span>
   <span class="saved" id="sv"></span>
   <button class="btn" id="guideBtn">📖<span class="desk"> คู่มือสัญลักษณ์</span></button>
   <button class="btn" id="logout">🔒<span class="desk"> ออก</span></button>
@@ -46,6 +48,7 @@
     <div id="chWrap"><div class="lbl" id="chLbl"></div><div class="choices" id="ch"></div></div>
     <div><div class="lbl">พิมพ์ตามที่เขียน (ทุกตัวอักษร · สะกดผิดก็พิมพ์ตามนั้น)</div>
       <textarea id="tx" placeholder="พิมพ์ตรงนี้…" spellcheck="false" autocomplete="off"></textarea>
+      <div class="sym" id="sym" aria-label="แทรกสัญลักษณ์"><button type="button" data-s="→">→</button><button type="button" data-s="⇒">⇒</button><button type="button" data-s="↳">↳</button><button type="button" data-s="≠">≠</button><button type="button" data-s="≈">≈</button><button type="button" data-s="≤">≤</button><button type="button" data-s="≥">≥</button><button type="button" data-s="±">±</button><button type="button" data-s="×">×</button><button type="button" data-s="÷">÷</button><button type="button" data-s="…">…</button><button type="button" data-s="∴">∴</button><button type="button" data-s="²">²</button><button type="button" data-s="₀">₀</button><button type="button" data-s="α">α</button><button type="button" data-s="β">β</button><button type="button" data-s="δ">δ</button><button type="button" data-s="μ">μ</button><button type="button" data-s="σ">σ</button><button type="button" data-s="χ">χ</button><button type="button" data-s="∆">∆</button><button type="button" data-s="①">①</button><button type="button" data-s="②">②</button><button type="button" data-s="③">③</button><button type="button" data-s="④">④</button><button type="button" data-s="⑤">⑤</button></div>
       <div class="hint">อ่านไม่ออกบางคำ → พิมพ์ [?] แทนคำนั้น · ขีดฆ่า → ไม่ต้องพิมพ์ · ดูคู่มือสัญลักษณ์</div></div>
     <div><div class="lbl">มั่นใจว่าพิมพ์ถูกกี่ % <span class="need" id="need">⬅ ยังไม่ได้เลือก</span></div>
       <div class="conf" id="conf"></div>
@@ -66,6 +69,9 @@
     <li>พิมพ์ทุกตัวอักษรตามที่เห็น รวมคำที่สะกดผิด ตัวเลข และเครื่องหมาย</li>
     <li>อ่านไม่ออกบางคำ → พิมพ์ <code>[?]</code> แทนคำนั้น</li>
     <li>คำที่ขีดฆ่า → ไม่ต้องพิมพ์</li>
+    <li>สัญลักษณ์ที่แป้นไม่มี (→ ≠ μ α ∴ ① …) → กดจากแถบปุ่มใต้ช่องพิมพ์ ใช้ตัวจากแถบนี้เสมอ</li>
+    <li>ข้อเลือกภาพ: กดทุกภาพที่นักศึกษาวง แม้โจทย์ให้วง 1 ภาพ · ไม่วงอะไรเลย → "ไม่ได้วง" · ข้อ 5.3 วง [ไม่ต้องทำต่อ] → กดปุ่ม "ไม่ต้องทำต่อ"</li>
+    <li>วงแล้วขีดฆ่า X ทับ (นักศึกษาเปลี่ยนใจ) → ไม่ต้องกดภาพนั้น · ไม่แน่ใจว่าขีดฆ่าไหม → กดภาพนั้น แล้วติ๊กธง "อื่น ๆ" พิมพ์ เช่น "ข อาจขีดฆ่า"</li>
     <li>ขึ้นบรรทัดใหม่ตามกระดาษได้ (ระบบไม่นับช่องว่าง/การขึ้นบรรทัดตอนเทียบ)</li>
     <li>ข้อความเลยขอบ/ถูกตัด → พิมพ์ส่วนที่เห็น แล้วติ๊กธง "เลยขอบ"</li>
     <li>นักศึกษาไม่ได้ตอบ → ติ๊ก "ไม่ได้ตอบ" ไม่ต้องพิมพ์</li>

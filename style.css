@@ -96,3 +96,11 @@ textarea{width:100%;min-height:190px;font:inherit;font-size:17px;padding:10px;bo
   .bar{min-width:40px}
   .saved{font-size:12px;overflow:hidden;max-width:120px}
 }
+
+.sym{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.sym button{min-width:34px;padding:4px 6px;font-size:16px;border:1px solid var(--line);background:#f7f8fa;border-radius:6px;cursor:pointer;font-family:inherit}
+.sym button:hover{background:#e6eefb}
+@media (max-width:1000px){.sym{gap:5px}.sym button{min-width:40px;padding:8px 6px;font-size:17px}}
+header .btn{white-space:nowrap}
+.verh{font-size:12px;color:var(--muted);white-space:nowrap}
+@media (max-width:520px){.verh{display:none}}
