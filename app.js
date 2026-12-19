@@ -19,21 +19,23 @@
   let S = null; // session: {user, key, auth, data, etag, cells[], cur, page, zoom, filter, dirty, saving, lastAct, imgUrl}
 
   // ---------- storage adapters ----------
+  // oc2 (nginx gzip) sends weak ETag W/"..." on GET; If-Match needs the strong form. Prefer OC-ETag when exposed.
+  function etagOf(r) { const e = r.headers.get('OC-ETag') || r.headers.get('ETag'); return e ? e.replace(/^W\//, '') : null; }
   function ocUrl(path) { return CFG.oc + '/remote.php/dav/files/' + encodeURIComponent(CFG.ocUser) + '/' + path.split('/').map(encodeURIComponent).join('/'); }
   const OC = {
     async get(path, asBlob) {
       const r = await fetch(ocUrl(path), { headers: { Authorization: S.auth }, cache: 'no-store' });
       if (r.status === 404) return { status: 404 };
       if (!r.ok) throw httpErr(r.status);
-      return { status: r.status, etag: r.headers.get('ETag'), body: asBlob ? await r.blob() : await r.text() };
+      return { status: r.status, etag: etagOf(r), body: asBlob ? await r.blob() : await r.text() };
     },
-    async put(path, text, etag) {
+    async put(path, text, etag, force) {
       const h = { Authorization: S.auth, 'Content-Type': 'application/json' };
-      if (etag) h['If-Match'] = etag; else h['If-None-Match'] = '*';
+      if (!force) { if (etag) h['If-Match'] = etag; else h['If-None-Match'] = '*'; }
       const r = await fetch(ocUrl(path), { method: 'PUT', headers: h, body: text });
       if (r.status === 412) return { status: 412 };
       if (!r.ok) throw httpErr(r.status);
-      return { status: r.status, etag: r.headers.get('ETag') };
+      return { status: r.status, etag: etagOf(r) };
     }
   };
   const MOCKS = { // localStorage, same semantics incl. ETag
@@ -41,16 +43,17 @@
     async get(path, asBlob) {
       if (asBlob) return { status: 200, body: fakePage(path) };
       const v = localStorage.getItem(this.k(path)); if (v === null) return { status: 404 };
-      const o = JSON.parse(v); return { status: 200, etag: o.etag, body: o.body };
+      const o = JSON.parse(v); return { status: 200, etag: 'W/' + o.etag, body: o.body };
     },
-    async put(path, text, etag) {
+    async put(path, text, etag, force) {
       const v = localStorage.getItem(this.k(path)); const curE = v ? JSON.parse(v).etag : null;
-      if (etag ? curE !== etag : curE !== null) return { status: 412 };
+      if (!force && (etag ? curE !== etag : curE !== null)) return { status: 412 };
       const ne = '"' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '"';
       localStorage.setItem(this.k(path), JSON.stringify({ etag: ne, body: text })); return { status: 201, etag: ne };
     }
   };
   const store = () => (MOCK ? MOCKS : OC);
+  const norm = e => (e ? String(e).replace(/^W\//, '') : null);
   function httpErr(st) { const e = new Error('HTTP ' + st); e.status = st; return e; }
 
   function fakePage(path) { // SVG placeholder handwriting
@@ -95,12 +98,14 @@
         dirty: false, saving: false, lastAct: Date.now(), imgUrl: null, etag: null };
       appPw = null;
       await loadAnswers();
+      const restored = await mergeLocal();
       buildCells(rec.books || []);
       $('p').value = '';
       $('login').classList.add('hidden'); $('who').textContent = u;
       const firstTodo = S.cells.findIndex(c => !isDone(c));
       S.cur = firstTodo >= 0 ? firstTodo : 0;
       show(); $('tx').focus();
+      if (restored) { toast('กู้คำที่ยังไม่ได้ส่งขึ้นระบบจากเครื่องนี้ ' + restored + ' ช่อง — กำลังบันทึก'); S.dirty = true; markDirty(); }
     } catch (e) {
       S = null;
       if (e.kind === 'cred') err.textContent = 'username หรือ password ไม่ถูกต้อง';
@@ -116,13 +121,27 @@
     $('login').classList.remove('hidden'); $('loginErr').textContent = msg || '';
   }
 
+  // ---------- local encrypted copy (survives failed saves / closed tabs on this device) ----------
+  const lkey = u => 'kf69local:' + u;
+  async function saveLocal(sess) {
+    try { localStorage.setItem(lkey(sess.user), JSON.stringify(await KFC.encryptStr(sess.key, JSON.stringify(sess.data)))); } catch (e) { /* storage full/blocked */ }
+  }
+  async function mergeLocal() {
+    try {
+      const v = localStorage.getItem(lkey(S.user)); if (!v) return 0;
+      const loc = JSON.parse(await KFC.decryptStr(S.key, JSON.parse(v)));
+      let n = 0;
+      for (const [k, c] of Object.entries(loc.cells || {})) { const m = S.data.cells[k]; if (!m || (c.upd || 0) > (m.upd || 0)) { S.data.cells[k] = c; n++; } }
+      return n;
+    } catch (e) { return 0; }
+  }
   // ---------- answers file ----------
   const ansPath = () => CFG.root + '/answers/' + S.user + '.json';
   async function loadAnswers() {
     const r = await store().get(ansPath());
     if (r.status === 404) { S.data = { v: 1, user: S.user, cells: {}, backupDay: '' }; S.etag = null; return; }
     S.data = JSON.parse(await KFC.decryptStr(S.key, JSON.parse(r.body)));
-    S.etag = r.etag;
+    S.etag = norm(r.etag);
   }
   function merge(remote) { // keep newer cell by upd
     for (const [k, v] of Object.entries(remote.cells || {})) {
@@ -131,8 +150,10 @@
     }
   }
   let saveTimer = null;
+  let localTimer = null;
   function markDirty(quiet) {
     S.dirty = true;
+    if (!quiet) { const sess = S; clearTimeout(localTimer); localTimer = setTimeout(() => saveLocal(sess), 300); }
     if (!quiet) setSaved('กำลังบันทึก…', false);
     clearTimeout(saveTimer); saveTimer = setTimeout(saveNow, quiet ? 30000 : 1200);
   }
@@ -145,12 +166,18 @@
         sess.data.upd = Date.now();
         const body = JSON.stringify(await KFC.encryptStr(sess.key, JSON.stringify(sess.data)));
         const r = await store().put(CFG.root + '/answers/' + sess.user + '.json', body, sess.etag);
-        if (r.status !== 412) { sess.etag = r.etag; break; }
+        if (r.status !== 412) { sess.etag = norm(r.etag); break; }
         const g = await store().get(CFG.root + '/answers/' + sess.user + '.json'); // conflict: another tab/device
-        if (g.status === 200) { merge(JSON.parse(await KFC.decryptStr(sess.key, JSON.parse(g.body)))); sess.etag = g.etag; }
+        if (g.status === 200) { merge(JSON.parse(await KFC.decryptStr(sess.key, JSON.parse(g.body)))); sess.etag = norm(g.etag); }
         else sess.etag = null;
-        if (attempt === 2) throw new Error('412 ซ้ำ');
+        if (attempt === 2) { // own file + merged already: write unconditionally rather than lose work
+          sess.data.upd = Date.now();
+          const fb = JSON.stringify(await KFC.encryptStr(sess.key, JSON.stringify(sess.data)));
+          const f = await store().put(CFG.root + '/answers/' + sess.user + '.json', fb, null, true);
+          sess.etag = norm(f.etag); break;
+        }
       }
+      await saveLocal(sess);
       await dailyBackup(sess);
       if (S === sess) setSaved('✓ บันทึกแล้ว ' + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }), false);
     } catch (e) {
